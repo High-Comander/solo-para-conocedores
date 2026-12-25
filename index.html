@@ -16,8 +16,7 @@ h1,h2{font-family:'IM Fell English SC',Georgia,serif;font-weight:400;margin:0;li
 button,input,textarea,select{font:inherit;font-size:16px}
 button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:0 18px}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #E7C46A;outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right))}
-@media (max-width:640px){.wrap{padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right))}.panel{padding:22px 24px!important}.card{width:208px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -43,8 +42,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div class="wrap hero">
 <h1>Entra y déjate sorprender</h1>
-<p>Regalos que significan algo para alguien, por afición, por época o por recuerdo. Unas piezas esperan en la bodega; otras las localizamos para ti con nuestros proveedores. Elige tus hallazgos, súmalos a tu canasta y envíanos tu encargo por WhatsApp.</p>
-<p class="pay mono">Todo es por encargo por WhatsApp · Te confirmamos disponibilidad, precio, pago y entrega en el chat</p>
+<p>Regalos que significan algo para alguien, por afición, por época o por recuerdo. Unas piezas esperan en la bodega; otras las localizamos para ti con nuestros proveedores. Elige tus hallazgos, súmalos a tu canasta y envíanos el pedido por WhatsApp.</p>
+<p class="pay mono">Pago contra entrega en Bogotá · Te confirmamos precio y envío antes de despachar</p>
 <nav class="jump" id="jump" aria-label="Secciones"></nav>
 </div>
 
@@ -67,9 +66,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .band{background:#1C1C1C;color:#F7F0DF;margin-top:26px;padding:20px 0 30px;border-top:6px solid #E7C46A;border-bottom:6px solid #E7C46A}
 .band .sechead h2{font-size:clamp(30px,5vw,44px)}
 .lead{flex-basis:100%;order:3;margin:0;max-width:720px;font-size:19px;font-style:italic}
-.gift{align-self:flex-start;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#1C1C1C;color:#E7C46A;border:1px solid #E7C46A}
-.inc{margin:0;font-size:15px;line-height:1.3}.inc .mono{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
-.band .card{border:2px solid #E7C46A}
 .loc{align-self:flex-start;font-size:13px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
 </style>
 <main id="sections"></main>
@@ -112,22 +108,22 @@ pre{white-space:pre-wrap;font-family:'Courier Prime',monospace;font-size:13px;ba
 <div id="lines"></div>
 <p class="note" id="empty">Aún no has agregado hallazgos. Toca «Agregar a mi canasta» en cualquier producto.</p>
 <form id="order" novalidate>
-<h2 style="font-size:24px">Tu encargo</h2>
-<p class="mono" style="font-size:14px;margin:0">Compramos solo por encargo. Envíanos tu canasta por WhatsApp y te respondemos con disponibilidad, precio, forma de pago y entrega.</p>
-<label>Tu nombre<input id="f_nombre" autocomplete="name" required></label>
-<label>Barrio y ciudad de entrega (opcional)<input id="f_barrio" autocomplete="address-level2"></label>
+<h2 style="font-size:24px">Datos para el envío</h2>
+<label>Nombre completo<input id="f_nombre" autocomplete="name" required></label>
+<label>Celular (WhatsApp)<input id="f_cel" inputmode="tel" autocomplete="tel" required></label>
+<label>Dirección de entrega<input id="f_dir" autocomplete="street-address" required></label>
+<label>Barrio y localidad<input id="f_barrio" required></label>
 <label>Notas: para quién es el regalo, la dedicatoria o tu idea para el encargo de arte (opcional)<textarea id="f_notas" rows="3"></textarea></label>
-<label class="chk"><input type="checkbox" id="f_ancheta"><span>Quiero que empaquen todo mi encargo como una ancheta de regalo.</span></label>
-<label class="chk"><input type="checkbox" id="f_datos"><span>Autorizo a Solo para Conocedores a usar estos datos solo para gestionar mi encargo.</span></label>
+<p class="mono" style="font-size:14px;margin:0">Pago contra entrega. Te escribimos con el precio total y el costo del envío antes de despachar.</p>
+<label class="chk"><input type="checkbox" id="f_ancheta"><span>Quiero que empaquen todo mi pedido como una ancheta de regalo.</span></label>
+<label class="chk"><input type="checkbox" id="f_datos"><span>Autorizo a Solo para Conocedores a usar estos datos solo para gestionar y entregar mi pedido.</span></label>
 <p class="err" id="err" role="alert"></p>
-<button class="go" type="submit">Enviar mi encargo por WhatsApp</button>
-<p class="note" style="margin:0">Se abre WhatsApp con tu encargo ya escrito: solo toca <strong>Enviar</strong>. Así nos llega.</p>
+<button class="go" type="submit">Preparar mi pedido</button>
 </form>
 <div class="done" id="done" hidden>
-<p style="margin:0">¿No se abrió WhatsApp? Usa este botón:</p>
-<p class="note" id="wahint">Recuerda tocar <strong>Enviar</strong> dentro de WhatsApp: el encargo nos llega solo cuando lo envías.</p>
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mi encargo</a>
-<button class="copy" type="button" id="copy">Copiar el encargo</button>
+<p style="margin:0">Tu pedido está listo. Envíanoslo por WhatsApp para confirmarlo:</p>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+<button class="copy" type="button" id="copy">Copiar el pedido</button>
 <p class="note" id="copied"></p>
 <pre id="msg"></pre>
 </div>
@@ -145,23 +141,19 @@ const W = {
  tecno:{t:'Tecnología · lo que se prendía',c:'#6A3FA0',b:'Tecnología',lead:'De la mascota virtual de bolsillo al celular de teclas que no se rompía. Aparatos de los 80, 90 y 2000 que todavía prenden y que en Colombia, si existe, lo conseguimos.'},
  kitsch:{t:'Kitsch · lo que nos hace reír',c:'#A8336A',b:'Kitsch'},
  cocina:{t:'Cocina · lo que se cocina con cariño',c:'#5E6B2A',b:'Cocina',lead:'Para la nevera, el mesón y la mesa: piezas con el alma de las grandes cocineras de casa, las que sabían que la cocina es el corazón del hogar.'},
- deco:{t:'Decoración con sentido · lo que hace hogar',c:'#4F7C6B',b:'Decoración',lead:'Piezas para el baño, la sala y la habitación que cuentan algo de quien vive ahí.'},
  art:{t:'Art · hecho para ti',c:'#5B2E5E',b:'Art',enc:1},
  cine:{t:'Foto, Cine y TV · lo que se proyectó',c:'#6E1F2E',b:'Foto y Cine',lead:'Cámaras de rollo, proyectores, televisores de perilla y películas de otra época. Para el que guarda recuerdos en celuloide.'},
  musica:{t:'Música · lo que se escucha',c:'#2B2D6E',b:'Música'},
  juegos:{t:'Juegos · lo que se juega en la mesa',c:'#3A5BA0',b:'Juegos'},
- pensar:{t:'Juegos para pensar · lo que se resuelve',c:'#0E7490',b:'Para pensar',lead:'Acertijos de metal, cajas secretas, rompecabezas y cartas de lógica. Para el que no suelta un problema hasta resolverlo.'},
  sports:{t:'Sports · lo que se jugó',c:'#2F5D3A',b:'Sports'},
  vehiculos:{t:'Vehículos · lo que rodó',c:'#3E4A55',b:'Vehículos',lead:'Carros de los 80 y los 90, clásicos más antiguos, bicicletas de barra y canasta y motos de otra época. Los vehículos de verdad los localizamos para ti con proveedores de confianza; lo demás lo tenemos en la bodega.'},
  moda:{t:'Moda · lo que se viste',c:'#7A4A1E',b:'Moda'},
- eros:{t:'Eros · lo que se insinúa',c:'#8B1E3F',b:'Eros',lead:'Máscaras venecianas y de ópera, abanicos, sedas, poesía y pequeños rituales. Lo sensual que se sugiere y no se muestra.'},
  papel:{t:'Papel · lo que se lee',c:'#333333',b:'Papel'},
  escritorio:{t:'Escritorio · lo que se escribe',c:'#4A3B2A',b:'Escritorio'},
  ninos:{t:'Niños · lo que se hereda',c:'#4E8FA8',b:'Niños',lead:'Juguetes y recuerdos hechos para durar, de esos que pasan de hermano a hermano y de padres a hijos.'},
  mascotas:{t:'Mascotas · para el que manda en la casa',c:'#C46A2B',b:'Mascotas'},
- anchetas:{t:'Anchetas · regalos armados a tu medida',b:'Anchetas',c:'#E7C46A',ink:'#1C1C1C',tc:'#7A5A00',btn:'#1C1C1C',special:1,lead:'Cada ancheta llega lista para regalar: caja de la casa, papel de seda, lazo, tarjeta «Para…» escrita a mano y una dedicatoria tuya si la quieres. Elige una, combínala o pide la tuya.'}
+ anchetas:{t:'Anchetas · regalos armados a tu medida',b:'Anchetas',c:'#E7C46A',ink:'#1C1C1C',tc:'#7A5A00',btn:'#1C1C1C',special:1,lead:'Lo mejor de la bodega en una sola entrega: bolsas y cajas vistosas, armadas para cada persona, cada afición y cada grupo. Elige una o pide la tuya.'}
 };
-const OCC = {"AN-001": "Cumpleaños · Día del Padre", "AN-002": "Grados · viajes · despedidas", "AN-003": "Cumpleaños · Amor y Amistad", "AN-004": "Cumpleaños · aniversarios", "AN-005": "Navidad · cumpleaños", "AN-006": "Día de la Madre · estreno de casa", "AN-007": "Día del Padre · temporada de torneos", "AN-008": "Día del Maestro · fin de año escolar", "AN-009": "Fin de año · clientes · equipos", "AN-010": "Día de la Madre y del Padre · aniversarios", "AN-011": "Cumpleaños de los 40 y 50 · Amor y Amistad", "AN-012": "Cualquier ocasión, a tu manera"};
 const P = [
 ['anchetas','AN-001','El Cafetero: café colombiano, molino y taza','Para el que no arranca sin su tinto'],
 ['anchetas','AN-002','El Navegante: brújula, mapa y cuaderno','Para el que planea su próxima aventura'],
@@ -403,44 +395,8 @@ const P = [
 ['tecno','TE-010','Computador de los 80 con pantalla verde','Para el coleccionista de la primera computación','L'],
 ['tecno','TE-011','Localizador de bolsillo','Para el que recibía mensajes antes del celular'],
 ['tecno','TE-012','Cámara de video de casete','Para revivir los videos de la familia','L'],
-['pensar','PE-001','Acertijo de metal para desenredar','Para el que no se rinde'],
-['pensar','PE-002','Caja secreta de madera','Para guardar algo que solo tú sabes abrir'],
-['pensar','PE-003','Tangram de madera','Para armar mil figuras con siete piezas'],
-['pensar','PE-004','Rompecabezas de nudo de madera','Para el ingeniero de la familia'],
-['pensar','PE-005','Libro de acertijos y enigmas','Para la que resuelve antes del café'],
-['pensar','PE-006','Baraja de cartas de lógica y deducción','Para la sobremesa que se vuelve torneo'],
-['pensar','PE-007','Misterio por resolver en una caja','Para una noche de detectives en casa'],
-['pensar','PE-008','Torre de Hanói','Para entrenar la paciencia'],
-['pensar','PE-009','Sudoku de madera','Para pensar sin pantallas'],
-['pensar','PE-010','Laberinto en esfera','Para el que juega con el pulso'],
-['pensar','PE-011','Mapa rompecabezas de Colombia en madera','Para aprender el país pieza por pieza'],
-['pensar','PE-012','Cubo de piezas para armar de madera','Para el que ve figuras donde otros ven cubos'],
-['deco','DE-001','Espejo redondo con marco de latón','Para el baño que merece una pieza'],
-['deco','DE-002','Jabonera y dispensador de cerámica pintada','Para el lavamanos con carácter'],
-['deco','DE-003','Toallas bordadas con iniciales','Para recibir visitas como en casa de la abuela'],
-['deco','DE-004','Difusor de aromas con varillas','Para que la casa huela a recuerdo'],
-['deco','DE-005','Mapa antiguo enmarcado','Para la sala del que sueña con viajar'],
-['deco','DE-006','Reloj de pared estilo estación','Para la casa que nunca llega tarde'],
-['deco','DE-007','Cojines bordados a mano','Para el sofá de las conversaciones largas'],
-['deco','DE-008','Matera colgante en macramé','Para la planta que alegra la sala'],
-['deco','DE-009','Jarrón de cerámica artesanal','Para las flores del domingo'],
-['deco','DE-010','Lámpara de mesa con pantalla de tela','Para la luz de antes de dormir'],
-['deco','DE-011','Lámina de caligrafía para la habitación','Para despertar con una frase propia'],
-['deco','DE-012','Caja de recuerdos para la mesa de noche','Para guardar lo que no se bota'],
-['eros','EO-001','Máscara veneciana de encaje metálico','Para la noche en que nadie es quien parece'],
-['eros','EO-002','Máscara de ópera con plumas','Para el baile de máscaras que siempre soñaste'],
-['eros','EO-003','Abanico de seda pintado a mano','Para el gesto que lo dice todo'],
-['eros','EO-004','Antifaz de seda','Para cerrar los ojos y dejarse llevar'],
-['eros','EO-005','Poesía amorosa clásica en edición ilustrada','Para leer en voz baja'],
-['eros','EO-006','Tratado clásico del amor en edición de arte','Para el coleccionista de libros con historia'],
-['eros','EO-007','Vela de masaje de vainilla y sándalo','Para una noche sin prisa'],
-['eros','EO-008','Kimono de seda estampado','Para la mañana que empieza tarde'],
-['eros','EO-009','Cartas de preguntas para parejas','Para conocerse otra vez'],
-['eros','EO-010','Copas coupé de cristal para dos','Para brindar por lo que no se cuenta'],
-['eros','EO-011','Caja de cartas de amor con lacre','Para escribir como antes'],
-['eros','EO-012','Perfumero antiguo de cristal con borla','Para el tocador con misterio'],
 ];
-const IMG = new Set(['CA-004','CA-036','CA-034','CA-061','CA-102','CA-099','CA-098','CA-002','CA-146','CA-137','CA-028','CA-158','CA-001','CA-008','CA-007','CA-010','CA-003','CA-033','CA-030','CA-069','CA-074','CA-087','CA-142','CA-114','CA-011','CA-017','CA-024','CA-038','CA-045','CA-048','CA-070','CA-136','CA-150','CA-104','CA-105','CA-122','CA-060','CA-064','CA-068','CA-052','CA-059','CA-058','CA-094','CA-097','CA-100','CA-080','CA-081','CA-065','CA-066','CA-145','CA-152','CA-124','CA-129','CA-125','CA-120','CA-091','CA-143','CA-147','CA-154','CA-153','SP-001','SP-002','SP-003','SP-004','SP-005','SP-006','SP-007','SP-008','SP-009','SP-010','SP-011','SP-012','AR-001','AR-002','AR-003','AR-004','AR-005','AR-006','AR-007','AR-008','AR-009','AR-010','AR-011','AR-012','MO-001','MO-002','MO-003','MO-004','MO-005','MO-006','MO-007','MO-008','MO-009','MO-010','MO-011','MO-012','PA-001','PA-002','PA-003','PA-004','PA-005','PA-006','PA-007','PA-008','PA-009','PA-010','PA-011','PA-012','AN-001','AN-002','AN-003','AN-004','AN-005','AN-006','AN-007','AN-008','AN-009','AN-010','AN-011','AN-012','CO-001','CO-002','CO-003','CO-004','CO-005','CO-006','CO-007','CO-008','CO-009','CO-010','CO-011','CO-012','VE-001','VE-002','VE-003','VE-004','VE-005','VE-006','VE-007','VE-008','VE-009','VE-010','VE-011','VE-012','BO-001','BO-002','BO-003','BO-004','BO-005','BO-006','BO-007','BO-008','BO-009','BO-010','BO-011','BO-012','MU-001','MU-002','MU-003','MU-004','MU-005','MU-006','MU-007','MU-008','MU-009','MU-010','MU-011','MU-012','JU-001','JU-002','JU-004','JU-005','JU-006','JU-007','JU-008','JU-009','JU-010','JU-011','JU-003','JU-012','ES-001','ES-002','ES-003','ES-004','ES-005','ES-006','ES-007','ES-008','ES-009','ES-010','ES-011','ES-012','NI-001','NI-002','NI-003','NI-004','NI-005','NI-006','NI-007','NI-008','NI-009','NI-010','NI-011','NI-012','MA-001','MA-002','MA-003','MA-004','MA-005','MA-006','MA-007','MA-008','MA-009','MA-010','MA-011','MA-012','CI-001','CI-002','CI-003','CI-004','CI-005','CI-006','CI-007','CI-008','CI-009','CI-010','CI-011','CI-012','TE-001','TE-002','TE-003','TE-004','TE-005','TE-006','TE-007','TE-008','TE-009','TE-010','TE-011','TE-012','PE-001','PE-002','PE-003','PE-004','PE-005','PE-006','PE-007','PE-008','PE-009','PE-010','PE-011','PE-012','EO-001','EO-002','EO-003','EO-004','EO-005','EO-006','EO-007','EO-008','EO-009','EO-010','EO-011','EO-012','DE-001','DE-002','DE-003','DE-004','DE-005','DE-006','DE-007','DE-008','DE-009','DE-010','DE-011','DE-012']);
+const IMG = new Set(['CA-004','CA-036','CA-034','CA-061','CA-102','CA-099','CA-098','CA-002','CA-146','CA-137','CA-028','CA-158','CA-001','CA-008','CA-007','CA-010','CA-003','CA-033','CA-030','CA-069','CA-074','CA-087','CA-142','CA-114','CA-011','CA-017','CA-024','CA-038','CA-045','CA-048','CA-070','CA-136','CA-150','CA-104','CA-105','CA-122','CA-060','CA-064','CA-068','CA-052','CA-059','CA-058','CA-094','CA-097','CA-100','CA-080','CA-081','CA-065','CA-066','CA-145','CA-152','CA-124','CA-129','CA-125','CA-120','CA-091','CA-143','CA-147','CA-154','CA-153','SP-001','SP-002','SP-003','SP-004','SP-005','SP-006','SP-007','SP-008','SP-009','SP-010','SP-011','SP-012','AR-001','AR-002','AR-003','AR-004','AR-005','AR-006','AR-007','AR-008','AR-009','AR-010','AR-011','AR-012','MO-001','MO-002','MO-003','MO-004','MO-005','MO-006','MO-007','MO-008','MO-009','MO-010','MO-011','MO-012','PA-001','PA-002','PA-003','PA-004','PA-005','PA-006','PA-007','PA-008','PA-009','PA-010','PA-011','PA-012','AN-001','AN-002','AN-003','AN-004','AN-005','AN-006','AN-007','AN-008','AN-009','AN-010','AN-011','AN-012','CO-001','CO-002','CO-003','CO-004','CO-005','CO-006','CO-007','CO-008','CO-009','CO-010','CO-011','CO-012','VE-001','VE-002','VE-003','VE-004','VE-005','VE-006','VE-007','VE-008','VE-009','VE-010','VE-011','VE-012','BO-001','BO-002','BO-003','BO-004','BO-005','BO-006','BO-007','BO-008','BO-009','BO-010','BO-011','BO-012','MU-001','MU-002','MU-003','MU-004','MU-005','MU-006','MU-007','MU-008','MU-009','MU-010','MU-011','MU-012','JU-001','JU-002','JU-004','JU-005','JU-006','JU-007','JU-008','JU-009','JU-010','JU-011','JU-003','JU-012','ES-001','ES-002','ES-003','ES-004','ES-005','ES-006','ES-007','ES-008','ES-009','ES-010','ES-011','ES-012','NI-001','NI-002','NI-003','NI-004','NI-005','NI-006','NI-007','NI-008','NI-009','NI-010','NI-011','NI-012','MA-001','MA-002','MA-003','MA-004','MA-005','MA-006','MA-007','MA-008','MA-009','MA-010','MA-011','MA-012','CI-001','CI-002','CI-003','CI-004','CI-005','CI-006','CI-007','CI-008','CI-009','CI-010','CI-011','CI-012','TE-001','TE-002','TE-003','TE-004','TE-005','TE-006','TE-007','TE-008','TE-009','TE-010','TE-011','TE-012']);
 const byCode = Object.fromEntries(P.map(p => [p[1], p]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic = (code, name) => IMG.has(code) ? `<img src="img/${code}.png" alt="${esc(name)} (imagen ilustrativa)" loading="lazy">` : `<div class="ph">Foto pronto<br>${code}</div>`;
@@ -460,7 +416,7 @@ $('sections').innerHTML = Object.entries(W).map(([k, w]) => `${w.special ? '<div
  ${P.filter(p => p[0] === k).map(p => `
   <article class="card">${pic(p[1], p[2])}
    <p class="tag hand" style="color:${w.tc || w.c}">${esc(p[3])}</p>
-   ${p[4] === 'L' ? '<span class="loc mono">Lo localizamos para ti</span>' : ''}${w.special ? (() => { const [t, inc] = p[2].split(': '); return `<span class="gift mono">Lista para regalar</span><p class="name"><strong>${esc(t)}</strong></p>${inc ? `<p class="inc"><span class="mono">Incluye:</span> ${esc(inc)}</p>` : ''}${OCC[p[1]] ? `<p class="inc"><span class="mono">Ideal para:</span> ${esc(OCC[p[1]])}</p>` : ''}`; })() : `<p class="name">${esc(p[2])}</p>`}<p class="code">${p[1]} · ${w.enc ? 'cotización según tamaño' : 'precio por confirmar'}</p>
+   ${p[4] === 'L' ? '<span class="loc mono">Lo localizamos para ti</span>' : ''}<p class="name">${esc(p[2])}</p><p class="code">${p[1]} · ${w.enc ? 'cotización según tamaño' : 'precio por confirmar'}</p>
    <button class="add" data-code="${p[1]}" style="background:${w.btn || w.c};color:${w.special ? '#E7C46A' : '#fff'}">${w.enc ? 'Solicitar este encargo' : 'Agregar a mi canasta'}</button>
   </article>`).join('')}
  </div>
@@ -510,20 +466,22 @@ $('order').addEventListener('input', () => { $('err').textContent = ''; });
 $('order').addEventListener('submit', e => {
  e.preventDefault();
  const f = id => $(id).value.trim();
- if (!count()) { $('err').textContent = 'Agrega al menos un hallazgo a tu canasta.'; return; }
- if (!f('f_nombre')) { $('err').textContent = 'Escribe tu nombre.'; $('f_nombre').focus(); return; }
- if (!$('f_datos').checked) { $('err').textContent = 'Para enviar el encargo necesitamos tu autorización de datos.'; return; }
+ if (!count()) { $('err').textContent = 'Agrega al menos un producto a tu canasta.'; return; }
+ for (const [id, msg] of [['f_nombre','Escribe tu nombre.'],['f_cel','Escribe tu celular.'],['f_dir','Escribe la dirección de entrega.'],['f_barrio','Escribe el barrio y la localidad.']]) {
+  if (!f(id)) { $('err').textContent = msg; $(id).focus(); return; }
+ }
+ if (!$('f_datos').checked) { $('err').textContent = 'Para enviar el pedido necesitamos tu autorización de datos.'; return; }
  const ks = Object.keys(cart), prods = ks.filter(c => byCode[c][0] !== 'art'), encs = ks.filter(c => byCode[c][0] === 'art');
  const items = (prods.length ? prods.map(c => `- ${cart[c]} × ${byCode[c][2]} (${c})${byCode[c][4] === 'L' ? ' · por localizar' : ''}`).join('\n') : '') + (encs.length ? (prods.length ? '\n\n' : '') + 'Encargos de arte para cotizar (te cuento la idea en las notas):\n' + encs.map(c => `- ${byCode[c][2]} (${c})`).join('\n') : '');
- const text = `Hola, Solo para Conocedores. Quiero hacer este encargo:\n${items}\n\nNombre: ${f('f_nombre')}` + (f('f_barrio') ? `\nEntrega en: ${f('f_barrio')}` : '') + (f('f_notas') ? `\nNotas o dedicatoria: ${f('f_notas')}` : '') + ($('f_ancheta').checked ? `\n\nPor favor, empaquen todo como una ancheta de regalo.` : '') + `\n\nQuedo atento a la disponibilidad, el precio, la forma de pago y la entrega.`;
+ const text = `Hola, Solo para Conocedores. Quiero hacer este pedido:\n${items}\n\nNombre: ${f('f_nombre')}\nCelular: ${f('f_cel')}\nDirección: ${f('f_dir')}\nBarrio: ${f('f_barrio')}` + (f('f_notas') ? `\nNotas o dedicatoria: ${f('f_notas')}` : '') + ($('f_ancheta').checked ? `\n\nPor favor, empaquen todo como una ancheta de regalo.` : '') + `\n\nPago contra entrega. Quedo atento al total y al costo del envío.`;
  $('msg').textContent = text;
  const wa = $('wa');
- if (WHATSAPP) { wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); wa.hidden = false; $('copied').textContent = ''; try { window.open(wa.href, '_blank', 'noopener'); } catch (x) {} }
+ if (WHATSAPP) { wa.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); wa.hidden = false; $('copied').textContent = ''; }
  else { wa.hidden = true; $('copied').textContent = 'El número de WhatsApp de la tienda aún no está configurado. Copia el pedido para enviarlo.'; }
  $('done').hidden = false; $('done').scrollIntoView({ block: 'nearest' });
 });
 $('copy').addEventListener('click', async () => {
- try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Encargo copiado. Pégalo en el chat de WhatsApp de la tienda: +1 647 325 1971.'; }
+ try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Pedido copiado. Pégalo en el chat de WhatsApp de la tienda.'; }
  catch (e) { $('copied').textContent = 'No se pudo copiar. Selecciona el texto del pedido y cópialo.'; }
 });
 paint();
